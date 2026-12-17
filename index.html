@@ -1,51 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oumar OS — One repo. An army of AI agents.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oumar OS — An Army of AI Agents</title>
+<meta name="description" content="One repo. An army of AI agents running a whole business. By Oumar Barry, 15, New York, USA.">
 <style>
-:root{color-scheme:dark;--bg:#07090d;--card:#10141c;--line:#1f2735;--txt:#eef2f8;--mut:#93a1b5;--gold:#d4af37;--turq:#2dd4bf}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -10%,#16202f,var(--bg));color:var(--txt);font-family:Inter,system-ui,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:48px 20px 80px}
-h1{font-size:clamp(38px,7vw,72px);margin:0;letter-spacing:-2px}h1 span{color:var(--gold)}
-.sub{color:var(--mut);font-size:19px;max-width:720px;line-height:1.55}
-.stats{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
-.stat b{font-size:26px;display:block}.stat small{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.agent{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.agent:hover{border-color:var(--gold)}
-.emoji{font-size:34px}.agent h3{margin:10px 0 4px}.role{color:var(--mut);font-size:14px;line-height:1.5;min-height:63px}
-.bar{height:8px;background:#1a2230;border-radius:99px;overflow:hidden;margin:14px 0 6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--gold))}
-.meta{color:var(--mut);font-size:13px}.mission{font-size:13px;color:#c8d3e4;margin-top:10px}
-code{background:#0b0f16;border:1px solid var(--line);padding:2px 8px;border-radius:8px}
-footer{color:var(--mut);margin-top:44px;line-height:1.7}
-</style></head><body><div class="wrap">
-<h1>Oumar <span>OS</span></h1>
-<p class="sub">One repo. An army of AI agents running my whole business — Snapchat, YouTube, my messaging app, money, content, GitHub and school. They live here, they remember, they level up.</p>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07090d;color:#f5f1e6}
+header{padding:72px 24px 40px;text-align:center;background:radial-gradient(900px 420px at 50% -10%,#3a2c07,transparent),radial-gradient(700px 380px at 85% 0,#06333a,transparent)}
+h1{font-size:clamp(44px,8vw,92px);margin:0;letter-spacing:-2px}h1 em{color:#d4af37;font-style:normal}
+.sub{color:#b9c0cc;font-size:clamp(16px,2.4vw,22px);max-width:760px;margin:18px auto}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px auto;max-width:1000px;padding:0 20px}
+.stat{background:#10141c;border:1px solid #232b3a;border-radius:18px;padding:20px 28px;min-width:170px}
+.stat b{font-size:34px;color:#d4af37;display:block}.stat span{color:#9aa5b5}
+main{max-width:1180px;margin:auto;padding:10px 20px 70px}
+h2{font-size:32px;margin:48px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#121722,#0b0f16);border:1px solid #232b3a;border-radius:20px;padding:22px}
+.card:hover{border-color:#d4af37;transform:translateY(-3px);transition:.25s}
+.emoji{font-size:34px}.card h3{margin:10px 0 4px}.card p{color:#9aa5b5;margin:0 0 16px}
+.bar{height:8px;background:#1c2331;border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#d4af37)}
+small{color:#9aa5b5}
+.panel{background:#0d1119;border:1px solid #232b3a;border-radius:20px;padding:24px}
+.row{display:grid;grid-template-columns:170px 1fr 40px;gap:14px;align-items:center;margin:12px 0}
+.track{height:14px;background:#1c2331;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f3d27a)}
+code{background:#161c28;padding:3px 8px;border-radius:8px;color:#f3d27a}
+pre{background:#0a0e15;border:1px solid #232b3a;border-radius:16px;padding:20px;overflow:auto}
+footer{text-align:center;color:#8b95a7;padding:44px 20px;border-top:1px solid #1c2331}
+a{color:#2dd4bf}
+</style></head><body>
+<header><h1>OUMAR <em>OS</em></h1>
+<p class="sub">One repo. An army of <b>18 AI agents</b> running a whole business —
+Viral Vault, @Oum.x, Oty, money, content, security — growing every single day.</p>
 <div class="stats">
-<div class="stat"><b>8</b><small>AI agents</small></div>
-<div class="stat"><b>7</b><small>businesses commanded</small></div>
-<div class="stat"><b>$0</b><small>budget to start</small></div>
-<div class="stat"><b>1</b><small>command: <code>python main.py</code></small></div>
-</div>
-<div class="grid" id="grid"></div>
-<footer>Built by <b>Oumar Barry</b>, 15, New York, United States.<br>
-Mock mode runs free with zero keys. Add Gemini, Groq or Claude in <code>.env</code> and the same army thinks with a real brain.</footer>
-</div>
-<script>
-const agents=[
-["👑","CEO","Commands the army, assigns missions, reports cold numbers every night.",86,"Assign today's missions"],
-["🏀","Viral Vault Commander","Grows Viral Vault Snapchat to 100,000 followers with the strongest clips on Earth.",72,"Pick the 2 strongest clips"],
-["🌑","@Oum.x Director","Dark ambience YouTube: 1-hour video, 3 shorts and a live, every single day.",64,"Publish video + short #1"],
-["💬","Oty Guardian","Protects Oty, my messaging app: users, safety, support, health.",58,"Check users and reports"],
-["💰","Money Hunter","Legal $0-budget money ideas, passive first, hype never.",49,"Scan money opportunities"],
-["🎬","Content Factory","Clips, hooks, titles and batches for every channel, ready before the day starts.",67,"Produce tomorrow's batch"],
-["⭐","GitHub Growth","Makes my repos impossible to ignore: demos, READMEs, daily ships.",44,"Ship one improvement"],
-["📚","School Tutor","Explains homework step by step until it clicks. Never just answers.",52,"Homework session"]];
-document.getElementById('grid').innerHTML=agents.map(a=>`
-<article class="agent"><div class="emoji">${a[0]}</div><h3>${a[1]}</h3>
-<p class="role">${a[2]}</p><div class="bar"><i style="width:${a[3]}%"></i></div>
-<div class="meta">Level ${1+Math.floor(a[3]/25)} · ${a[3]} XP</div>
-<p class="mission">🎯 ${a[4]}</p></article>`).join('');
-</script></body></html>
+<div class="stat"><b>18</b><span>AI agents</span></div>
+<div class="stat"><b>5</b><span>businesses</span></div>
+<div class="stat"><b>$0</b><span>budget to start</span></div>
+<div class="stat"><b>24/7</b><span>missions</span></div>
+</div></header>
+<main>
+<h2>The Army</h2><section class="grid"><article class="card"><div class="emoji">👑</div><h3>CEO</h3><p>Commander of the Army</p>
+<div class="bar"><span style="width:50%"></span></div><small>Lv1 · 50 XP</small></article>
+<article class="card"><div class="emoji">🏀</div><h3>Viral Vault</h3><p>Snapchat Commander</p>
+<div class="bar"><span style="width:30%"></span></div><small>Lv1 · 30 XP</small></article>
+<article class="card"><div class="emoji">🌑</div><h3>@Oum.x</h3><p>YouTube Director</p>
+<div class="bar"><span style="width:20%"></span></div><small>Lv1 · 20 XP</small></article>
+<article class="card"><div class="emoji">💬</div><h3>Oty</h3><p>Guardian</p>
+<div class="bar"><span style="width:20%"></span></div><small>Lv1 · 20 XP</small></article>
+<article class="card"><div class="emoji">💰</div><h3>Money Hunter</h3><p>Legal $0 paths</p>
+<div class="bar"><span style="width:20%"></span></div><small>Lv1 · 20 XP</small></article>
+<article class="card"><div class="emoji">🎬</div><h3>Content Factory</h3><p>Daily production</p>
+<div class="bar"><span style="width:20%"></span></div><small>Lv1 · 20 XP</small></article>
+<article class="card"><div class="emoji">⭐</div><h3>GitHub Growth</h3><p>Stars & shipping</p>
+<div class="bar"><span style="width:20%"></span></div><small>Lv1 · 20 XP</small></article>
+<article class="card"><div class="emoji">📚</div><h3>School Tutor</h3><p>Explain, never answer</p>
+<div class="bar"><span style="width:20%"></span></div><small>Lv1 · 20 XP</small></article>
+<article class="card"><div class="emoji">📈</div><h3>Trend Hunter</h3><p>Exploding trends</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🎞️</div><h3>Video Editor</h3><p>Hook in 1 second</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🖼️</div><h3>Thumbnail Designer</h3><p>Readable in 1s</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🗣️</div><h3>Community Manager</h3><p>Fans into family</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🔢</div><h3>Data Analyst</h3><p>Cold numbers</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🛡️</div><h3>Security Guard</h3><p>Nothing leaks</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">♟️</div><h3>Brand Strategist</h3><p>Premium identity</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🤝</div><h3>Negotiator</h3><p>Deals & sponsors</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">🔬</div><h3>Researcher</h3><p>Proof & sources</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article>
+<article class="card"><div class="emoji">⚙️</div><h3>Automator</h3><p>Machines repeat</p>
+<div class="bar"><span style="width:4%"></span></div><small>Lv1 · 0 XP</small></article></section>
+<h2>XP Leaderboard</h2><section class="panel"><div class="row"><span>CEO</span><div class="track"><i style="width:100%"></i></div><b>50</b></div>
+<div class="row"><span>Viral Vault</span><div class="track"><i style="width:60%"></i></div><b>30</b></div>
+<div class="row"><span>@Oum.x</span><div class="track"><i style="width:40%"></i></div><b>20</b></div>
+<div class="row"><span>Oty</span><div class="track"><i style="width:40%"></i></div><b>20</b></div>
+<div class="row"><span>Money Hunter</span><div class="track"><i style="width:40%"></i></div><b>20</b></div>
+<div class="row"><span>Content Factory</span><div class="track"><i style="width:40%"></i></div><b>20</b></div>
+<div class="row"><span>GitHub Growth</span><div class="track"><i style="width:40%"></i></div><b>20</b></div>
+<div class="row"><span>School Tutor</span><div class="track"><i style="width:40%"></i></div><b>20</b></div></section>
+<h2>Run the empire</h2>
+<pre>git clone https://github.com/oumabarr6-eng/oumar-os
+cd oumar-os
+python main.py            # CEO assigns missions to everyone
+python cli.py army        # list the army
+python cli.py stats       # cold numbers
+python -m api.server      # API on localhost:8420</pre>
+<p>Zero dependencies. Add a free Gemini key and the army thinks for real.
+Full docs in <code>docs/</code>, architecture in <code>docs/ARCHITECTURE.md</code>.</p>
+</main>
+<footer>Built by <b>Oumar Barry</b> · 15 years old · New York, USA ·
+<a href="https://github.com/oumabarr6-eng/oumar-os">GitHub</a></footer>
+</body></html>

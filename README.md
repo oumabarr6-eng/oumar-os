@@ -145,6 +145,64 @@ the army works while I sleep, while I'm at school, while I'm living.
 - [ ] Public leaderboard: which agent earned the most XP this week
 - [ ] One-click deploy buttons (Render / Railway / Fly.io free tiers)
 
+
+## 🏛️ v2 — The Empire Edition
+
+Oumar OS grew up. **18 agents**, a real core, an API, a CLI, docs,
+scripts, examples and a premium dashboard. Still zero dependencies.
+
+### New agents
+📈 Trend Hunter · 🎞️ Video Editor · 🖼️ Thumbnail Designer ·
+🗣️ Community Manager · 🔢 Data Analyst · 🛡️ Security Guard ·
+♟️ Brand Strategist · 🤝 Negotiator · 🔬 Researcher · ⚙️ Automator
+— joining CEO, Viral Vault, @Oum.x, Oty, Money Hunter, Content
+Factory, GitHub Growth and School Tutor. Full roster: `docs/AGENTS.md`.
+
+### Core modules
+| Module | Power |
+|---|---|
+| `core/brain.py` | Gemini / Groq / Claude / mock, env-only keys |
+| `core/memory.py` | XP, levels, lessons persisted in the repo |
+| `core/events.py` | Event bus: agents publish, listeners react |
+| `core/task_queue.py` | Priority missions, impact first |
+| `core/analytics.py` | Leaderboard and cold numbers |
+| `core/security.py` | Secret scanning, redaction, API keys |
+| `core/plugins.py` | Drop a file in `plugins/`, it joins |
+| `core/config.py` | One settings object, safe defaults |
+| `core/logger.py` | Structured logs, console + file |
+| `core/scheduler.py` | The empire's daily timetable |
+
+### CLI
+```bash
+python cli.py army            # list the whole army
+python cli.py run trend_hunter
+python cli.py run-all         # CEO assigns every mission
+python cli.py stats           # analytics leaderboard
+python cli.py plan            # today's schedule
+python cli.py doctor          # health check
+```
+
+### API
+```bash
+python -m api.server          # zero-dependency, localhost:8420
+curl localhost:8420/agents
+curl localhost:8420/stats
+curl -X POST localhost:8420/run/trend_hunter
+# or FastAPI edition:
+pip install fastapi uvicorn && uvicorn api.app:app --port 8420
+```
+
+### Docs & examples
+`docs/ARCHITECTURE.md` · `docs/AGENTS.md` · `docs/ROADMAP.md` ·
+`docs/BUSINESS.md` · runnable code in `examples/` · automation in
+`scripts/` (daily run, memory backup, new-agent generator).
+
+### Create your own agent in 30 seconds
+```bash
+python scripts/new_agent.py my_agent "My Agent"
+# register one line in agents/registry.py — done, it has XP and memory
+```
+
 ## 🧪 Tests
 
 ```bash
