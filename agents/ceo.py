@@ -7,14 +7,9 @@ numbers, wins, failures, tomorrow's orders.
 from __future__ import annotations
 
 from agents.base import Agent
-from agents.content_factory import ContentFactoryAgent
-from agents.github_growth import GithubGrowthAgent
-from agents.money_hunter import MoneyHunterAgent
-from agents.oty_support import OtyAgent
-from agents.oumx_youtube import OumxAgent
-from agents.school_tutor import SchoolTutorAgent
-from agents.viral_vault import ViralVaultAgent
+from agents.registry import build_army
 from core.brain import Brain
+from core.events import bus
 
 
 class CEOAgent(Agent):
@@ -39,11 +34,7 @@ class CEOAgent(Agent):
 
     def __init__(self, brain: Brain | None = None) -> None:
         super().__init__(brain)
-        self.army: list[Agent] = [
-            ViralVaultAgent(brain), OumxAgent(brain), OtyAgent(brain),
-            MoneyHunterAgent(brain), ContentFactoryAgent(brain),
-            GithubGrowthAgent(brain), SchoolTutorAgent(brain),
-        ]
+        self.army: list[Agent] = list(build_army(brain).values())
 
     def assign_missions(self) -> dict[str, str]:
         """Give every agent its top mission and collect its plan."""
@@ -51,6 +42,7 @@ class CEOAgent(Agent):
         for agent in self.army:
             mission = agent.missions[0]
             orders[agent.name] = agent.run(mission)
+            bus.publish("mission_done", agent.name, mission=mission)
             self.memory.log(f"Ordered {agent.name}: {mission}")
         self.memory.learn(f"Assigned {len(orders)} missions to the army", xp=25)
         return orders
