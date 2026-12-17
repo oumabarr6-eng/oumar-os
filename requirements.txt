@@ -1,0 +1,4 @@
+# Zero required dependencies: pure Python 3.10+ standard library.
+# Optional, only if you extend the dashboard/API:
+# fastapi
+# uvicorn

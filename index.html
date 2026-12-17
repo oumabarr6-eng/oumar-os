@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oumar OS — One repo. An army of AI agents.</title>
+<style>
+:root{color-scheme:dark;--bg:#07090d;--card:#10141c;--line:#1f2735;--txt:#eef2f8;--mut:#93a1b5;--gold:#d4af37;--turq:#2dd4bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -10%,#16202f,var(--bg));color:var(--txt);font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:48px 20px 80px}
+h1{font-size:clamp(38px,7vw,72px);margin:0;letter-spacing:-2px}h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-size:19px;max-width:720px;line-height:1.55}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.stat b{font-size:26px;display:block}.stat small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.agent:hover{border-color:var(--gold)}
+.emoji{font-size:34px}.agent h3{margin:10px 0 4px}.role{color:var(--mut);font-size:14px;line-height:1.5;min-height:63px}
+.bar{height:8px;background:#1a2230;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--gold))}
+.meta{color:var(--mut);font-size:13px}.mission{font-size:13px;color:#c8d3e4;margin-top:10px}
+code{background:#0b0f16;border:1px solid var(--line);padding:2px 8px;border-radius:8px}
+footer{color:var(--mut);margin-top:44px;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>Oumar <span>OS</span></h1>
+<p class="sub">One repo. An army of AI agents running my whole business — Snapchat, YouTube, my messaging app, money, content, GitHub and school. They live here, they remember, they level up.</p>
+<div class="stats">
+<div class="stat"><b>8</b><small>AI agents</small></div>
+<div class="stat"><b>7</b><small>businesses commanded</small></div>
+<div class="stat"><b>$0</b><small>budget to start</small></div>
+<div class="stat"><b>1</b><small>command: <code>python main.py</code></small></div>
+</div>
+<div class="grid" id="grid"></div>
+<footer>Built by <b>Oumar Barry</b>, 15, New York, United States.<br>
+Mock mode runs free with zero keys. Add Gemini, Groq or Claude in <code>.env</code> and the same army thinks with a real brain.</footer>
+</div>
+<script>
+const agents=[
+["👑","CEO","Commands the army, assigns missions, reports cold numbers every night.",86,"Assign today's missions"],
+["🏀","Viral Vault Commander","Grows Viral Vault Snapchat to 100,000 followers with the strongest clips on Earth.",72,"Pick the 2 strongest clips"],
+["🌑","@Oum.x Director","Dark ambience YouTube: 1-hour video, 3 shorts and a live, every single day.",64,"Publish video + short #1"],
+["💬","Oty Guardian","Protects Oty, my messaging app: users, safety, support, health.",58,"Check users and reports"],
+["💰","Money Hunter","Legal $0-budget money ideas, passive first, hype never.",49,"Scan money opportunities"],
+["🎬","Content Factory","Clips, hooks, titles and batches for every channel, ready before the day starts.",67,"Produce tomorrow's batch"],
+["⭐","GitHub Growth","Makes my repos impossible to ignore: demos, READMEs, daily ships.",44,"Ship one improvement"],
+["📚","School Tutor","Explains homework step by step until it clicks. Never just answers.",52,"Homework session"]];
+document.getElementById('grid').innerHTML=agents.map(a=>`
+<article class="agent"><div class="emoji">${a[0]}</div><h3>${a[1]}</h3>
+<p class="role">${a[2]}</p><div class="bar"><i style="width:${a[3]}%"></i></div>
+<div class="meta">Level ${1+Math.floor(a[3]/25)} · ${a[3]} XP</div>
+<p class="mission">🎯 ${a[4]}</p></article>`).join('');
+</script></body></html>
